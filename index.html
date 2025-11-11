@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Slider</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #000;
+        }
+
+        .main {
+            width: 90%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main div {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <div><img src="https://picsum.photos/id/1015/900/500"></div>
+        <div><img src="https://picsum.photos/id/1025/900/500"></div>
+        <div><img src="https://picsum.photos/id/1035/900/500"></div>
+    </div>
+
+    <script>
+        $(function () {
+            let i = 0, slides = $(".main div"), total = slides.length;
+            slides.eq(i).show();
+            setInterval(() => {
+                slides.eq(i).fadeOut(600);
+                i = (i + 1) % total;
+                slides.eq(i).fadeIn(600);
+            }, 4000);
+        });
+    </script>
+
+</body>
+
+</html>
